@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients – Search Camps</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f5f6fa; }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Health Camp Finder</a>
+            <span class="navbar-text text-white-50 small">Patients – Search Camps</span>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <h2 class="mb-3">Search health camps</h2>
+        <p class="text-muted">
+            Camps are ordered so that the most relevant ones (matching your city, cost preference, and test keyword) appear first.
+        </p>
+
+        <!-- Simple preference form -->
+        <form class="row g-2 mb-4" method="get" action="/patient">
+            <div class="col-md-3">
+                <label class="form-label">Preferred city</label>
+                <input type="text" class="form-control" name="city" placeholder="e.g. Pune" value="{{ city or '' }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Cost preference</label>
+                <select class="form-select" name="cost_type">
+                    <option value="" {% if not cost_type %}selected{% endif %}>Any</option>
+                    <option value="Free" {% if cost_type == 'Free' %}selected{% endif %}>Free</option>
+                    <option value="Low-cost" {% if cost_type == 'Low-cost' %}selected{% endif %}>Low-cost</option>
+                    <option value="Paid" {% if cost_type == 'Paid' %}selected{% endif %}>Paid</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Important test keyword</label>
+                <input type="text" class="form-control" name="test_keyword" placeholder="e.g. ECG, X-ray, sonography" value="{{ test_keyword or '' }}">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">
+                    Apply preference
+                </button>
+            </div>
+        </form>
+
+        <div class="mb-3">
+            <a href="/export_camps_csv" class="btn btn-outline-primary btn-sm">
+                Download all camps as CSV
+            </a>
+        </div>
+
+        {% if camps and camps|length > 0 %}
+            <div class="row g-3">
+                {% for camp in camps %}
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title mb-1">
+                                    {{ camp["camp_name"] }} –
+                                    <span class="badge bg-secondary">{{ camp["cost_type"] or "Not specified" }}</span>
+                                </h5>
+
+                                <p class="mb-1 text-muted">
+                                    {{ camp["organizer_name"] or "Organizer not specified" }}
+                                </p>
+
+                                <p class="mb-1">
+                                    <strong>Location:</strong>
+                                    {{ camp["address"] or "" }}
+                                    {% if camp["city"] %} ({{ camp["city"] }}){% endif %}
+                                    {% if camp["pincode"] %} – {{ camp["pincode"] }}{% endif %}
+                                </p>
+
+                                <p class="mb-1">
+                                    <strong>Dates:</strong>
+                                    {{ camp["start_date"] or "N/A" }} to {{ camp["end_date"] or "N/A" }}
+                                    &nbsp; | &nbsp;
+                                    <strong>Time:</strong>
+                                    {{ camp["start_time"] or "-" }} – {{ camp["end_time"] or "-" }}
+                                </p>
+
+                                <p class="mb-1">
+                                    <strong>Contact:</strong>
+                                    {{ camp["contact_phone"] or "-" }}
+                                    {% if camp["contact_email"] %} | {{ camp["contact_email"] }}{% endif %}
+                                </p>
+
+                                {% if camp["map_link"] %}
+                                <p class="mb-1">
+                                    <a href="{{ camp['map_link'] }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        Open location in Google Maps
+                                    </a>
+                                </p>
+                                {% endif %}
+
+                                {% if camp["transport_info"] %}
+                                <p class="mb-1">
+                                    <strong>Transport:</strong> {{ camp["transport_info"] }}
+                                </p>
+                                {% endif %}
+
+                                <p class="mb-0">
+                                    <strong>Tests available:</strong>
+                                    {{ camp["tests_offered"] or "Not specified" }}
+                                </p>
+
+                                <!-- ⭐ NEW PRE-BOOK BUTTON ADDED HERE -->
+                                <a href="{{ url_for('prebook', camp_id=camp['id']) }}" 
+                                   class="btn btn-sm btn-success mt-2">
+                                    Pre-book & get SMS
+                                </a>
+                                <!-- END BUTTON -->
+
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info mt-3">
+                No camps found yet. Once organizations register camps, they will appear here.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

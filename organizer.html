@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organization – Camp Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f6fa;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .test-group-title {
+            font-weight: 600;
+            margin-top: 0.75rem;
+        }
+        .test-box {
+            max-height: 320px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 0.75rem 0.75rem 0.3rem;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Health Camp Finder</a>
+            <span class="navbar-text text-white-50 small">Organization – Camp Registration</span>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <h2 class="mb-2">Register your health camp</h2>
+        <p class="text-muted mb-3">
+            Fill basic camp details and select all tests provided in your camp. Submitted data will be stored in the database.
+        </p>
+
+        {% if message %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endif %}
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="post" action="/organizer">
+                    <!-- Camp details -->
+                    <p class="section-title mb-2">Camp details</p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Camp name</label>
+                            <input type="text" class="form-control" name="camp_name" placeholder="e.g. Free Heart Checkup Camp">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Organizer name (Hospital / NGO)</label>
+                            <input type="text" class="form-control" name="organizer_name" placeholder="e.g. ABC Hospital or XYZ Foundation">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" name="city" placeholder="e.g. Pune">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" class="form-control" name="pincode" placeholder="e.g. 411001">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Cost type</label>
+                            <select class="form-select" name="cost_type">
+                                <option value="">Select cost type</option>
+                                <option value="Free">Free</option>
+                                <option value="Low-cost">Low-cost / Discounted</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Full address</label>
+                            <textarea class="form-control" rows="2" name="address" placeholder="Address of the camp location"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Dates and Contact -->
+                    <p class="section-title mb-2">Dates & contact</p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Start date</label>
+                            <input type="date" class="form-control" name="start_date">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">End date</label>
+                            <input type="date" class="form-control" name="end_date">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Start time</label>
+                            <input type="time" class="form-control" name="start_time">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">End time</label>
+                            <input type="time" class="form-control" name="end_time">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact phone</label>
+                            <input type="text" class="form-control" name="contact_phone" placeholder="Organizer contact number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact email</label>
+                            <input type="email" class="form-control" name="contact_email" placeholder="Organizer email address">
+                        </div>
+                    </div>
+
+                                        <!-- Location & transport info -->
+                    <p class="section-title mb-2">Location & transport (optional)</p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Google Maps link</label>
+                            <input type="text" class="form-control" name="map_link"
+                                   placeholder="Paste Google Maps URL of camp location">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Nearest bus/railway info</label>
+                            <textarea class="form-control" rows="1" name="transport_info"
+                                      placeholder="e.g. Near Baramati bus stand, 500m from Nira railway station"></textarea>
+                        </div>
+                    </div>
+
+
+                    <!-- Tests provided -->
+                    <p class="section-title mb-2">Tests provided (select all that apply)</p>
+                    <div class="test-box mb-3">
+                        <!-- Basic vitals -->
+                        <p class="test-group-title">Basic vitals</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="bp_check" name="test_bp" value="Blood pressure check">
+                                    <label class="form-check-label" for="bp_check">Blood pressure check</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="temp_check" name="test_temp" value="Body temperature check">
+                                    <label class="form-check-label" for="temp_check">Body temperature check</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="height_weight" name="test_height_weight" value="Height and weight measurement">
+                                    <label class="form-check-label" for="height_weight">Height and weight measurement</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="bmi_calc" name="test_bmi" value="BMI calculation">
+                                    <label class="form-check-label" for="bmi_calc">BMI calculation</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="general_exam" name="test_general_exam" value="General physical examination">
+                                    <label class="form-check-label" for="general_exam">General physical examination</label>
+                                </div>
+                            </div>
+
+                            <!-- Lab tests -->
+                            <div class="col-md-6">
+                                <p class="test-group-title">Lab tests</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="blood_sugar" name="test_blood_sugar" value="Blood sugar test (RBS / FBS / PPBS)">
+                                    <label class="form-check-label" for="blood_sugar">Blood sugar test (RBS / FBS / PPBS)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="hb_test" name="test_hb" value="Hemoglobin (Hb) test">
+                                    <label class="form-check-label" for="hb_test">Hemoglobin (Hb) test</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cbc" name="test_cbc" value="Complete Blood Count (CBC)">
+                                    <label class="form-check-label" for="cbc">Complete Blood Count (CBC)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="lft" name="test_lft" value="Liver function test (LFT)">
+                                    <label class="form-check-label" for="lft">Liver function test (LFT)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="kft" name="test_kft" value="Kidney function test (KFT)">
+                                    <label class="form-check-label" for="kft">Kidney function test (KFT)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="lipid_profile" name="test_lipid" value="Lipid profile (cholesterol, triglycerides)">
+                                    <label class="form-check-label" for="lipid_profile">Lipid profile (cholesterol, triglycerides)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="thyroid" name="test_thyroid" value="Thyroid test (T3/T4/TSH)">
+                                    <label class="form-check-label" for="thyroid">Thyroid test (T3/T4/TSH)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="diabetes_screen" name="test_diabetes" value="Diabetes screening">
+                                    <label class="form-check-label" for="diabetes_screen">Diabetes screening</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="htn_screen" name="test_htn" value="Hypertension screening">
+                                    <label class="form-check-label" for="htn_screen">Hypertension screening</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cardiac & imaging -->
+                        <p class="test-group-title">Cardiac & imaging</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="ecg" name="test_ecg" value="ECG">
+                                    <label class="form-check-label" for="ecg">ECG</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="xray" name="test_xray" value="X-ray">
+                                    <label class="form-check-label" for="xray">X-ray</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="usg" name="test_usg" value="Ultrasonography (USG / sonography)">
+                                    <label class="form-check-label" for="usg">Ultrasonography (USG / sonography)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="echo_2d" name="test_echo" value="2D-Echo (if available)">
+                                    <label class="form-check-label" for="echo_2d">2D-Echo (if available)</label>
+                                </div>
+                            </div>
+
+                            <!-- Cancer & special screenings -->
+                            <div class="col-md-6">
+                                <p class="test-group-title">Cancer & special screenings</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="breast_cancer" name="test_breast_cancer" value="Breast cancer screening">
+                                    <label class="form-check-label" for="breast_cancer">Breast cancer screening</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cervical_cancer" name="test_cervical_cancer" value="Cervical cancer screening (Pap smear / VIA)">
+                                    <label class="form-check-label" for="cervical_cancer">Cervical cancer screening (Pap smear / VIA)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="oral_cancer" name="test_oral_cancer" value="Oral cancer screening">
+                                    <label class="form-check-label" for="oral_cancer">Oral cancer screening</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Maternal & child health -->
+                        <p class="test-group-title">Maternal & child health</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pregnancy_test" name="test_pregnancy" value="Pregnancy test">
+                                    <label class="form-check-label" for="pregnancy_test">Pregnancy test</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="antenatal_check" name="test_antenatal" value="Antenatal check-up (BP, urine test, weight, fetal growth)">
+                                    <label class="form-check-label" for="antenatal_check">Antenatal check-up (BP, urine test, weight, fetal growth)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="child_growth" name="test_child_growth" value="Child growth and nutrition check">
+                                    <label class="form-check-label" for="child_growth">Child growth and nutrition check</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="anemia_children" name="test_anemia_children" value="Anemia screening for children">
+                                    <label class="form-check-label" for="anemia_children">Anemia screening for children</label>
+                                </div>
+                            </div>
+
+                            <!-- Immunization & general -->
+                            <div class="col-md-6">
+                                <p class="test-group-title">Immunization & general</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="immunization" name="test_immunization" value="Immunization check">
+                                    <label class="form-check-label" for="immunization">Immunization check</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Eye & Dental -->
+                        <p class="test-group-title">Eye & Dental</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="vision_test" name="test_vision" value="Vision test">
+                                    <label class="form-check-label" for="vision_test">Vision test</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cataract_screen" name="test_cataract" value="Cataract screening">
+                                    <label class="form-check-label" for="cataract_screen">Cataract screening</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="glaucoma_test" name="test_glaucoma" value="Glaucoma (eye pressure) test">
+                                    <label class="form-check-label" for="glaucoma_test">Glaucoma (eye pressure) test</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="dental_check" name="test_dental" value="Dental check-up">
+                                    <label class="form-check-label" for="dental_check">Dental check-up</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="oral_hygiene" name="test_oral_hygiene" value="Oral hygiene assessment">
+                                    <label class="form-check-label" for="oral_hygiene">Oral hygiene assessment</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Infectious disease screening -->
+                        <p class="test-group-title">Infectious disease screening</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="malaria" name="test_malaria" value="Malaria rapid test">
+                                    <label class="form-check-label" for="malaria">Malaria rapid test</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="dengue" name="test_dengue" value="Dengue rapid test">
+                                    <label class="form-check-label" for="dengue">Dengue rapid test</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tb_screen" name="test_tb" value="TB screening / chest X-ray">
+                                    <label class="form-check-label" for="tb_screen">TB screening / chest X-ray</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="hiv_screen" name="test_hiv" value="HIV screening">
+                                    <label class="form-check-label" for="hiv_screen">HIV screening</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ortho & ENT -->
+                        <p class="test-group-title">Ortho & ENT</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="bone_density" name="test_bone" value="Orthopedic/joint pain evaluation">
+                                    <label class="form-check-label" for="bone_density">Orthopedic/joint pain evaluation</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="joint_pain" name="test_joint" value="Bone density test">
+                                    <label class="form-check-label" for="joint_pain">Bone density test</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="hearing_test" name="test_hearing" value="Hearing test">
+                                    <label class="form-check-label" for="hearing_test">Hearing test</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="ent_check" name="test_ent" value="ENT check-up / consultation">
+                                    <label class="form-check-label" for="ent_check">ENT check-up / consultation</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+                        Save camp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
